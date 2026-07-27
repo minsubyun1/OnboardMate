@@ -1,6 +1,11 @@
 # OnboardMate AI
 
 사내 문서를 근거로 신입사원별 맞춤 답변과 행동 계획을 제공하는 멀티에이전트 온보딩 코파일럿
+<p align="center">
+    <img width="40%" height="60%" alt="image"  src="https://github.com/user-attachments/assets/576fc92b-be4f-46e1-af93-5d9bb412ac2d" />
+</p>
+
+
 
 - **Frontend**: [https://onboardmate-sk.vercel.app/](https://onboardmate-sk.vercel.app/) (Vercel)
 - **Backend**: FastAPI, Railway 배포 (공개 URL은 배포 환경에서 관리되며 이 문서에는 별도로 기재하지 않습니다)
