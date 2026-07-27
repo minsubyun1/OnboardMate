@@ -199,6 +199,7 @@ uvicorn app.main:app --reload
 | `OPENAI_MODEL_NAME` | Backend | CrewAI Agent가 사용할 LLM 모델 (기본값 `openai/gpt-4o-mini`) |
 | `RAG_BACKEND` | Backend | 검색 백엔드 선택. `tfidf`(기본값) 또는 `openai` |
 | `OPENAI_EMBEDDING_MODEL` | Backend | `RAG_BACKEND=openai`일 때 사용할 Embedding 모델 (기본값 `text-embedding-3-small`) |
+| `CORS_ORIGINS` | Backend | 허용할 Origin 목록(콤마 구분). 기본값은 `https://onboardmate-sk.vercel.app` + `localhost:3000` |
 | `NEXT_PUBLIC_API_BASE_URL` | Frontend | FastAPI Backend 주소 |
 
 ## 배포 구조
@@ -209,9 +210,9 @@ uvicorn app.main:app --reload
   `web: uvicorn app.main:app --host 0.0.0.0 --port $PORT` 명령으로 실행되며, `OPENAI_API_KEY` 등
   환경변수는 Railway 프로젝트 환경변수로 관리합니다. CrewAI 멀티에이전트 실행이 수십 초~분 단위로
   걸릴 수 있어, 실행 시간 제한이 짧은 서버리스 대신 Railway를 사용합니다.
-- **CORS**: 현재 FastAPI `CORSMiddleware`는 `allow_origins=["*"]`로 모든 Origin을 허용하도록
-  되어 있으며, 코드에도 배포 시 Frontend 도메인으로 제한할 필요가 있다는 TODO가 남아 있습니다
-  (아래 [한계와 향후 개선 방향](#한계와-향후-개선-방향) 참고).
+- **CORS**: FastAPI `CORSMiddleware`는 기본적으로 `https://onboardmate-sk.vercel.app`과
+  로컬 개발 Origin(`localhost:3000`)만 허용합니다. 추가 도메인이 필요하면 `CORS_ORIGINS`
+  환경변수에 콤마로 구분해 전달하면 기본값을 덮어씁니다.
 
 ## 수행 역할
 
@@ -254,4 +255,3 @@ uvicorn app.main:app --reload
 - Agent별 Latency, Token 사용량, API 비용 Monitoring
 - 기업별 Tenant 분리와 RBAC
 - HR 문서 승인·버전 관리 Workflow
-- FastAPI CORS 설정을 프로덕션 Frontend 도메인으로 제한

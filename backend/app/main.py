@@ -1,3 +1,4 @@
+import os
 from contextlib import asynccontextmanager
 
 from dotenv import load_dotenv
@@ -12,6 +13,12 @@ load_dotenv(override=True)
 
 state: dict[str, HRDocumentIndex] = {}
 
+DEFAULT_CORS_ORIGINS = [
+    "https://onboardmate-sk.vercel.app",
+    "http://localhost:3000",
+    "http://127.0.0.1:3000",
+]
+
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -23,9 +30,16 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(title="OnboardMate API", lifespan=lifespan)
 
+cors_origins_env = os.getenv("CORS_ORIGINS")
+cors_origins = (
+    [origin.strip() for origin in cors_origins_env.split(",") if origin.strip()]
+    if cors_origins_env
+    else DEFAULT_CORS_ORIGINS
+)
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # TODO: 배포 시 프론트엔드 도메인으로 제한
+    allow_origins=cors_origins,
     allow_methods=["*"],
     allow_headers=["*"],
 )
