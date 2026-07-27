@@ -1,0 +1,48 @@
+# Python (backend)
+backend/.venv/
+.venv/
+__pycache__/
+**/__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node (frontend)
+frontend/node_modules/
+node_modules/
+frontend/.next/
+.next/
+out/
+dist/
+build/
+coverage/
+*.tsbuildinfo
+
+# 환경변수 / Secret (예제 파일 포함, 이 저장소에는 커밋하지 않음)
+.env
+.env.*
+*.pem
+*.key
+BEGIN PRIVATE KEY
+
+# Vercel
+frontend/.vercel/
+.vercel/
+
+# AI CLI / 로컬 지시 파일 (이 저장소에는 커밋하지 않음)
+AGENTS.md
+CLAUDE.md
+CLUADE.md
+.claude/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# 로그 / 런타임 산출물
+*.log
+outputs/
